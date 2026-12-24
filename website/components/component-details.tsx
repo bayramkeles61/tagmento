@@ -11,7 +11,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/regi
 import { DialogDescription } from '@radix-ui/react-dialog';
 import { CodeIcon } from 'lucide-react';
 import { JSX, useEffect, useState } from 'react';
-import type { RegistryItem } from 'shadcn/registry';
+import type { RegistryItem } from 'shadcn/schema';
 
 export default function ComponentDetails({ component }: { component: RegistryItem }) {
   const [code, setCode] = useState<string | null>(null);
