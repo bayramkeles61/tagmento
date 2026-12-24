@@ -3,7 +3,7 @@ import { twMerge } from 'tailwind-merge';
 import { js } from 'js-beautify';
 import registry from '@/registry.json';
 import type { RegistryTag } from '@/registry/registry-tags';
-import type { RegistryItem } from 'shadcn/registry';
+import type { RegistryItem } from 'shadcn/schema';
 
 export function formatJavaScriptCode(codeString: string) {
   const options = {

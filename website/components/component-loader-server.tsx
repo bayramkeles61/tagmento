@@ -1,5 +1,5 @@
 import { ComponentType } from 'react';
-import type { RegistryItem } from 'shadcn/registry';
+import type { RegistryItem } from 'shadcn/schema';
 
 interface ComponentLoaderProps {
   component: RegistryItem;
@@ -13,13 +13,13 @@ export default async function ComponentLoader<TProps extends object>({
     return null;
   }
 
+  let Component: ComponentType<TProps>;
   try {
-    const Component = (await import(`@/registry/default/components/${component.name}`))
-      .default as ComponentType<TProps>;
-
-    return <Component {...(props as TProps)} currentPage={1} totalPages={10} />;
+    Component = (await import(`@/registry/default/components/${component.name}`)).default as ComponentType<TProps>;
   } catch (error) {
     console.error(`Failed to load component ${component.name}:`, error);
     return null;
   }
+
+  return <Component {...(props as TProps)} currentPage={1} totalPages={10} />;
 }
